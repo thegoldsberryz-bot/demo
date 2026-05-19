@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Immunization SMART Launch</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./fhir-client.js"></script>
+  </head>
+  <body>
+    <main class="launch-shell">
+      <section class="launch-panel" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">SMART on FHIR R4</p>
+          <h1 id="title">Patient Immunizations</h1>
+          <p class="lede">
+            Connect to a SMART-enabled FHIR server and review the selected
+            patient's immunization history from live clinical data.
+          </p>
+        </div>
+
+        <form id="launch-form" class="launch-form">
+          <label for="iss">FHIR issuer URL</label>
+          <div class="input-row">
+            <input
+              id="iss"
+              name="iss"
+              type="url"
+              required
+              spellcheck="false"
+              value="https://r4.smarthealthit.org"
+              autocomplete="url">
+            <button type="submit">Launch</button>
+          </div>
+        </form>
+
+        <div class="quick-links" aria-label="Quick launch options">
+          <button type="button" data-iss="https://r4.smarthealthit.org">
+            SMART Health IT R4 sandbox
+          </button>
+          <button type="button" data-iss="https://launch.smarthealthit.org/v/r4/sim/eyJoIjoiMSIsImIiOiJzbWFydC0xMjMifQ/fhir">
+            Simulated EHR issuer
+          </button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./launch.js"></script>
+  </body>
+</html>

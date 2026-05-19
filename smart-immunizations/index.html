@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patient Immunizations</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./fhir-client.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Patient chart</p>
+        <h1>Immunization Records</h1>
+      </div>
+      <div class="header-actions">
+        <a class="secondary-action" href="./dashboard.html">Dashboard</a>
+        <a class="secondary-action" href="./launch.html">New Launch</a>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="summary-panel" aria-labelledby="patient-title">
+        <p class="eyebrow">Selected patient</p>
+        <h2 id="patient-title">Loading patient</h2>
+        <dl id="patient-summary" class="summary-list"></dl>
+        <div id="flu-eligibility" class="eligibility-card eligibility-card--pending" role="status">
+          Checking flu vaccine eligibility...
+        </div>
+        <form id="patient-picker" class="patient-picker" hidden>
+          <label for="patient-select">Patient</label>
+          <select id="patient-select"></select>
+          <button type="submit">Load Patient</button>
+        </form>
+      </aside>
+
+      <section class="records-panel" aria-labelledby="records-title">
+        <div class="records-head">
+          <div>
+            <p class="eyebrow">FHIR Immunization</p>
+            <h2 id="records-title">Records</h2>
+          </div>
+          <button id="refresh" type="button">Refresh</button>
+        </div>
+
+        <div id="loading" class="loading" role="status">
+          Connecting to SMART on FHIR...
+        </div>
+
+        <div id="error" class="error" hidden></div>
+
+        <div id="empty" class="empty" hidden>
+          No immunization records were returned for this patient.
+        </div>
+
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Vaccine</th>
+                <th scope="col">Status</th>
+                <th scope="col">Dose</th>
+                <th scope="col">Lot</th>
+                <th scope="col">Performer</th>
+              </tr>
+            </thead>
+            <tbody id="immunizations"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

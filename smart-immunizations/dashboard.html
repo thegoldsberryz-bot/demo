@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vaccine Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./fhir-client.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Clinic dashboard</p>
+        <h1>Flu Vaccine Readiness</h1>
+      </div>
+      <div class="header-actions">
+        <a class="secondary-action" href="./index.html">Patient Chart</a>
+        <a class="secondary-action" href="./launch.html">New Launch</a>
+      </div>
+    </header>
+
+    <main class="dashboard-layout">
+      <section class="dashboard-toolbar" aria-labelledby="dashboard-title">
+        <div>
+          <p class="eyebrow">Daily schedule</p>
+          <h2 id="dashboard-title">Patients scheduled for <span id="selected-date-label">today</span></h2>
+        </div>
+        <form id="dashboard-controls" class="dashboard-controls">
+          <label for="schedule-date">Schedule date</label>
+          <input id="schedule-date" name="schedule-date" type="date">
+          <label for="flu-inventory">Flu doses on hand</label>
+          <input id="flu-inventory" name="flu-inventory" type="number" min="0" step="1">
+          <button type="submit">Update</button>
+        </form>
+      </section>
+
+      <section class="metric-grid" aria-label="Dashboard metrics">
+        <article class="metric-panel">
+          <p class="metric-label">Scheduled patients</p>
+          <strong id="scheduled-count">0</strong>
+        </article>
+        <article class="metric-panel">
+          <p class="metric-label">Eligible for flu vaccine</p>
+          <strong id="eligible-count">0</strong>
+        </article>
+        <article class="metric-panel">
+          <p class="metric-label">Flu doses on hand</p>
+          <strong id="inventory-count">0</strong>
+        </article>
+        <article class="metric-panel">
+          <p class="metric-label">Projected remaining</p>
+          <strong id="remaining-count">0</strong>
+        </article>
+      </section>
+
+      <section id="inventory-warning" class="inventory-warning" role="status" hidden></section>
+
+      <section class="records-panel dashboard-panel" aria-labelledby="schedule-title">
+        <div class="records-head">
+          <div>
+            <p class="eyebrow">Flu trigger worklist</p>
+            <h2 id="schedule-title">Scheduled Patients</h2>
+          </div>
+          <button id="refresh-dashboard" type="button">Refresh</button>
+        </div>
+
+        <div id="dashboard-loading" class="loading" role="status">
+          Loading schedule and vaccine eligibility...
+        </div>
+
+        <div id="dashboard-error" class="error" hidden></div>
+
+        <div class="table-wrap" id="dashboard-table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Patient</th>
+                <th scope="col">Eligibility</th>
+                <th scope="col">Last flu vaccine</th>
+                <th scope="col">Season</th>
+                <th scope="col">Chart</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-patients"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./dashboard.js"></script>
+  </body>
+</html>
